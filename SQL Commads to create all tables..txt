@@ -1,0 +1,304 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Aug 11, 2025 at 02:35 PM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+05:30";
+
+--
+-- Database: `ds_diamonds_db`
+--
+
+-- --------------------------------------------------------
+--                  MASTERS TABLES
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `staff`
+--
+CREATE TABLE IF NOT EXISTS `staff` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `client_name` varchar(255) DEFAULT NULL,
+  `name` varchar(255) NOT NULL,
+  `user_id` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `status` enum('Enable','Disable') NOT NULL DEFAULT 'Enable',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `staff`
+--
+INSERT IGNORE INTO `staff` (`id`, `client_name`, `name`, `user_id`, `password`, `status`) VALUES
+(1, 'vijay', 'new staff1', 'ns1', 'password123', 'Enable'),
+(2, 'vijay', 'maroof', 'man@gmail.com', 'password123', 'Enable'),
+(3, 'vijay', 'Roshni Rana', 'roshni12', 'password123', 'Enable'),
+(4, 'vijay', 'zariaab', 'z123', 'password123', 'Enable'),
+(5, 'vijay', 'Mr V Staff', 'vs1', 'password123', 'Enable');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `shapes`
+--
+CREATE TABLE IF NOT EXISTS `shapes` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `shape_name` varchar(100) NOT NULL,
+  `image` varchar(255) DEFAULT NULL COMMENT 'File path to the shape image',
+  `status` enum('Enable','Disable') NOT NULL DEFAULT 'Enable',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `shapes`
+--
+INSERT IGNORE INTO `shapes` (`id`, `shape_name`, `image`, `status`) VALUES
+(1, 'round', 'assets/images/shapes/round.svg', 'Enable'),
+(2, 'pear', 'assets/images/shapes/pear.svg', 'Enable'),
+(3, 'marquise', 'assets/images/shapes/marquise.svg', 'Enable');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `colors`
+--
+CREATE TABLE IF NOT EXISTS `colors` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `color_name` varchar(100) NOT NULL,
+  `status` enum('Enable','Disable') NOT NULL DEFAULT 'Enable',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `colors`
+--
+INSERT IGNORE INTO `colors` (`id`, `color_name`, `status`) VALUES
+(1, 'dwddd', 'Enable'),(2, 'FIP', 'Enable'),(3, 'FVP', 'Enable'),(4, 'G', 'Enable'),(5, 'F', 'Enable'),(6, 'E', 'Enable'),(7, 'D', 'Enable');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `clarities`
+--
+CREATE TABLE IF NOT EXISTS `clarities` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `clarity_name` varchar(100) NOT NULL,
+  `status` enum('Enable','Disable') NOT NULL DEFAULT 'Enable',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `clarities`
+--
+INSERT IGNORE INTO `clarities` (`id`, `clarity_name`, `status`) VALUES
+(1, 'dwddd', 'Enable'),(2, 'dsxs', 'Enable'),(3, 'ddd', 'Enable'),(4, 'vvs11', 'Enable'),(5, 'VVS2', 'Enable'),(6, 'VS2', 'Enable'),(7, 'VS1', 'Enable'),(8, 'ncc', 'Enable');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cuts`
+--
+CREATE TABLE IF NOT EXISTS `cuts` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `cut_name` varchar(100) NOT NULL,
+  `status` enum('Enable','Disable') NOT NULL DEFAULT 'Enable',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `cuts`
+--
+INSERT IGNORE INTO `cuts` (`id`, `cut_name`, `status`) VALUES
+(1, 'test by jay', 'Enable'),(2, 'xex', 'Enable'),(3, 'dsxs', 'Enable'),(4, 'ess', 'Enable'),(5, 'mmmm', 'Enable'),(6, 'iideall', 'Enable'),(7, 'EX', 'Enable'),(8, 'jkl', 'Enable'),(9, 'nxx', 'Enable');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `polishes`
+--
+CREATE TABLE IF NOT EXISTS `polishes` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `polish_name` varchar(100) NOT NULL,
+  `status` enum('Enable','Disable') NOT NULL DEFAULT 'Enable',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `polishes`
+--
+INSERT IGNORE INTO `polishes` (`id`, `polish_name`, `status`) VALUES
+(1, 'jc', 'Enable'),(2, 'xsx', 'Enable'),(3, 'iiii', 'Enable'),(4, 'ideall', 'Enable'),(5, 'EX', 'Enable'),(6, 'exx', 'Enable');
+
+-- --------------------------------------------------------
+--                ADMIN CONTROLS TABLES
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `config_generic`
+--
+CREATE TABLE IF NOT EXISTS `config_generic` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `video` enum('Yes','No') NOT NULL DEFAULT 'Yes',
+  `image` enum('Yes','No') NOT NULL DEFAULT 'Yes',
+  `data_sheet` enum('Yes','No') NOT NULL DEFAULT 'Yes',
+  `certificate` enum('Yes','No') NOT NULL DEFAULT 'Yes',
+  `green_tick` varchar(255) NOT NULL DEFAULT 'Certificate & Video',
+  `share_link` varchar(100) NOT NULL DEFAULT 'Long & Short',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `config_generic`
+--
+INSERT IGNORE INTO `config_generic` (`id`, `video`, `image`, `data_sheet`, `certificate`, `green_tick`, `share_link`) VALUES
+(1, 'Yes', 'Yes', 'Yes', 'Yes', 'Certificate & Video', 'Long & Short');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `customers`
+--
+CREATE TABLE IF NOT EXISTS `customers` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `customer_name` varchar(255) NOT NULL,
+  `contact_no` varchar(20) NOT NULL,
+  `status` enum('Enable','Disable') NOT NULL DEFAULT 'Enable',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `customers`
+--
+INSERT IGNORE INTO `customers` (`id`, `customer_name`, `contact_no`, `status`) VALUES
+(1, 'yuvika', '8888888888', 'Enable'),
+(2, 'abc@123', '4545454545', 'Enable'),
+(3, '567#', '1234567890', 'Enable'),
+(4, 'Tanisha', '9687381552', 'Disable'),
+(5, 'MR. farhan', '9876987666', 'Enable'),
+(6, 'MR. Maroof', '9876987600', 'Enable'),
+(7, 'harshq', '9825557658', 'Enable'),
+(8, 'Mr. Digbijay', '9714253483', 'Enable'),
+(9, 'jaymin_v1', '9054153133', 'Enable'),
+(10, 'Rachna', '7777777777', 'Enable');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `shared_links`
+--
+CREATE TABLE IF NOT EXISTS `shared_links` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `customer_id` int(11) NOT NULL,
+  `video` enum('YES','NO') NOT NULL DEFAULT 'NO',
+  `image` enum('YES','NO') NOT NULL DEFAULT 'NO',
+  `sheet` enum('YES','NO') NOT NULL DEFAULT 'NO',
+  `certificate` enum('YES','NO') NOT NULL DEFAULT 'NO',
+  `status` enum('ENABLED','DISABLED') NOT NULL DEFAULT 'ENABLED',
+  `date_time` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `customer_id` (`customer_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `shared_links`
+--
+INSERT IGNORE INTO `shared_links` (`id`, `customer_id`, `video`, `image`, `sheet`, `certificate`, `status`, `date_time`) VALUES
+(1, 1, 'YES', 'NO', 'NO', 'NO', 'ENABLED', '2025-07-30 15:00:00'),
+(2, 1, 'YES', 'NO', 'NO', 'NO', 'ENABLED', '2025-07-30 14:58:00');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `diamonds`
+--
+CREATE TABLE IF NOT EXISTS `diamonds` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `stock_no` varchar(100) NOT NULL,
+  `shape` varchar(100) DEFAULT NULL,
+  `size` decimal(5,2) DEFAULT NULL,
+  `color` varchar(50) DEFAULT NULL,
+  `clarity` varchar(50) DEFAULT NULL,
+  `cut` varchar(50) DEFAULT NULL,
+  `polish` varchar(50) DEFAULT NULL,
+  `symmetry` varchar(50) DEFAULT NULL,
+  `diamond_type` varchar(100) DEFAULT NULL,
+  `status` enum('Available','Sold') NOT NULL DEFAULT 'Available',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `stock_no` (`stock_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `diamonds`
+--
+INSERT IGNORE INTO `diamonds` (`id`, `stock_no`, `shape`, `size`, `color`, `clarity`, `cut`, `polish`, `symmetry`, `diamond_type`, `status`) VALUES
+(1, 'ji11', 'round', 2.00, 'D', 'ncc', 'nxx', 'exx', 'EX', 'Natural', 'Available'),
+(2, '9431', 'heart', 2.20, 'D', 'VVS2', 'ideall', 'ideall', 'EX', NULL, 'Available'),
+(3, '9978', 'heart', 6.50, 'D', 'vs11', 'iideall', 'ideall', 'EX', NULL, 'Available'),
+(4, 'qq', 'heart', 9.99, 'kk', 'ncc', 'nxx', 'exx', 'EX', NULL, 'Available'),
+(5, 'hjhj', 'OVAL MODIFIED BRILLIANT', 3.00, 'E', 'ncc', 'nxx', 'exx', 'EX', NULL, 'Available'),
+(6, 'SB-273', 'EMERALD', 6.71, 'E', 'VS2', 'EX', 'EX', 'EX', NULL, 'Available'),
+(7, 'SB-162', 'ROUND', 5.50, 'E', 'VS2', 'IDEAL', 'EX', 'EX', NULL, 'Available'),
+(8, '8487', 'radiant', 3.30, 'D', 'VS1', 'jkl', 'EX', 'EX', NULL, 'Available');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `diamond_filter_configs`
+--
+CREATE TABLE IF NOT EXISTS `diamond_filter_configs` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `show_video` enum('Yes','No') NOT NULL DEFAULT 'Yes',
+  `show_images` enum('Yes','No') NOT NULL DEFAULT 'Yes',
+  `show_data_sheet` enum('Yes','No') NOT NULL DEFAULT 'Yes',
+  `show_certificate` enum('Yes','No') NOT NULL DEFAULT 'Yes',
+  `share_link` enum('Long','Short') NOT NULL DEFAULT 'Long',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `diamond_filter_configs`
+--
+INSERT IGNORE INTO `diamond_filter_configs` (`id`, `show_video`, `show_images`, `show_data_sheet`, `show_certificate`, `share_link`) VALUES
+(1, 'Yes', 'Yes', 'Yes', 'Yes', 'Long');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `diamond_backup`
+--
+CREATE TABLE IF NOT EXISTS `diamond_backup` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `stock_no` varchar(100) NOT NULL,
+  `shape` varchar(100) DEFAULT NULL,
+  `size` decimal(5,2) DEFAULT NULL,
+  `color` varchar(50) DEFAULT NULL,
+  `clarity` varchar(50) DEFAULT NULL,
+  `cut` varchar(50) DEFAULT NULL,
+  `polish` varchar(50) DEFAULT NULL,
+  `symmetry` varchar(50) DEFAULT NULL,
+  `operation` varchar(50) NOT NULL,
+  `backup_time` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `diamond_backup`
+--
+INSERT IGNORE INTO `diamond_backup` (`id`, `stock_no`, `shape`, `size`, `color`, `clarity`, `cut`, `polish`, `symmetry`, `operation`, `backup_time`) VALUES
+(1, 'KV-20', 'ROUND', 6.02, 'F', 'VVS2', 'EX', 'EX', 'EX', 'UPDATE', '2025-07-31 11:40:33'),
+(2, 'KV-20', 'ROUND', 6.02, 'F', 'VVS2', 'EX', 'EX', 'EX', 'UPDATE', '2025-07-31 11:40:33');
+
+
+--
+-- Constraints for table `shared_links`
+--
+ALTER TABLE `shared_links`
+  ADD CONSTRAINT `shared_links_ibfk_1` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+COMMIT;

@@ -1,0 +1,196 @@
+# DS Diamonds - Git Ignore File
+
+# ===========================
+# Environment & Configuration
+# ===========================
+.env
+.env.local
+.env.production
+config.local.php
+settings.local.php
+
+# Database credentials (if you create separate file)
+db_config.php
+
+# ===========================
+# PHP
+# ===========================
+# Composer
+composer.phar
+/vendor/
+
+# PHP Storm
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ===========================
+# Logs & Debugging
+# ===========================
+*.log
+error_log
+php_error.log
+debug.log
+
+# Error reporting
+/logs/
+/tmp/
+
+# ===========================
+# OS Generated Files
+# ===========================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.directory
+
+# ===========================
+# Backups & Temporary Files
+# ===========================
+*.bak
+*.tmp
+*.temp
+*.old
+*.swp
+*.swo
+*~
+*.cache
+
+# Database backups (optional - comment out if you want to track)
+*.sql
+*.sql.gz
+backup_*.sql
+db_backup_*.sql
+
+# Excel/CSV uploads (optional - comment out if you want to track test files)
+# uploads/*.xlsx
+# uploads/*.csv
+
+# ===========================
+# User Uploads (sensitive data)
+# ===========================
+# Diamond images/videos (if stored locally)
+/uploads/
+/assets/uploads/
+/assets/images/diamonds/
+/assets/videos/
+
+# Certificates/documents
+/assets/certificates/
+/assets/documents/
+
+# ===========================
+# Build & Distribution
+# ===========================
+/dist/
+/build/
+/release/
+
+# Compressed files
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# ===========================
+# Testing
+# ===========================
+/tests/_output/
+/tests/temp/
+phpunit.xml
+.phpunit.result.cache
+
+# ===========================
+# Node.js (if using npm for frontend tools)
+# ===========================
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# ===========================
+# Cache & Sessions
+# ===========================
+/cache/
+/sessions/
+/var/cache/
+/var/sessions/
+
+# ===========================
+# Documentation (optional)
+# ===========================
+# Uncomment if you don't want to track generated docs
+# /docs/generated/
+# /api-docs/
+
+# ===========================
+# Project Specific
+# ===========================
+# Sample/demo data (optional)
+# demo_diamonds.xlsx
+# sample_data.sql
+
+# Old/deprecated files
+*.deprecated
+/old/
+/archive/
+
+# ===========================
+# Security
+# ===========================
+# SSH keys (should never be in repo!)
+*.pem
+*.key
+*.pub
+id_rsa*
+ssh_host_*
+
+# SSL certificates
+*.crt
+*.cer
+*.der
+*.p7b
+*.p7c
+*.pfx
+*.p12
+
+# API keys file (if created)
+api_keys.php
+secrets.php
+
+# ===========================
+# What TO track (for reference)
+# ===========================
+# ✅ Source code files (.php)
+# ✅ Configuration templates (config.example.php)
+# ✅ Database schemas (migrations.sql)
+# ✅ Documentation (README.md)
+# ✅ Assets (CSS, JS, public images)
+# ✅ Composer files (composer.json, composer.lock)

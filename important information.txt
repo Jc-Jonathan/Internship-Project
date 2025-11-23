@@ -1,0 +1,10 @@
+database name: ds_diamonds_db
+
+File structure: open this file to where you installed your wamp64 server. Mine is in "C:\wamp64\www\ds_diamonds"
+
+Important: Installing a Required Library
+To handle Excel files, you need to install a PHP library called PhpSpreadsheet. The best way to do this is with a tool called Composer.
+
+If you don't have Composer, download it from getcomposer.org.
+
+Open a command prompt or terminal, navigate to your project directory (C:/xampp/htdocs/ds_diamonds), and run this command:composer require phpoffice/phpspreadsheet
